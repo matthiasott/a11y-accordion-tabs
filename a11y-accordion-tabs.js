@@ -1,5 +1,5 @@
 /*
- * Accessible AccordionTabs, by Matthias Ott (@m_ott)
+ * Accessible AccordionTabs, by Matthias Ott (https://matthiasott.com)
  * Based on the work of @stowball (https://codepen.io/stowball/pen/xVWwWe)
  */
 (function () {
