@@ -25,6 +25,12 @@ Download a tagged version from [GitHub Releases](https://github.com/matthiasott/
 npm install a11y-accordion-tabs
 ```
 
+If you use a bundler, you can import the script instead of adding a `<script>` element:
+
+```javascript
+import AccordionTabs from 'a11y-accordion-tabs';
+```
+
 ## Usage
 
 First, include `a11y-accordion-tabs.js` (or the minified version) in your document:
@@ -74,7 +80,7 @@ The basic HTML structure for the accordion tabs component reads as follows:
   <section id="section3" aria-labelledby="tab3" class="tabs-panel js-tabs-panel">
     <button type="button" class="accordion-trigger js-accordion-trigger" aria-controls="content3">Section 3</button>
     <div class="content" id="content3">
-      def
+      ghi
     </div>
   </section>
 </div>
@@ -82,17 +88,17 @@ The basic HTML structure for the accordion tabs component reads as follows:
 
 Keep one tab, one disclosure button and one `.content` per panel, in matching order. IDs must be unique across the page. Leave content visible in the HTML: the script sets expanded, selected and hidden states on initialization. With the supplied stylesheet, the controls appear only after initialization, so all content remains readable if the script fails to load.
 
+By default, the script looks for all elements with the class `js-tabs` and turns them into an accordion tabs component automatically.
+
 ### Nested tab sets
 
 To nest a set, place a **complete** `.accordion-tabs.js-tabs` component inside a parent panel’s `.content`. A second tablist alone is not a separate instance. Give each tablist a distinct accessible name and use page-unique IDs for its tabs, panels and disclosure content. Each set has its own selection and options: for example, the parent can show tabs while the child uses `data-tabs-allowed="false"` to stay an accordion. Closing and reopening the parent preserves the child’s selection.
 
 When initializing nested sets manually, keep `.accordion-tabs` on each root, omit `.js-tabs`, and construct parents before children. Use the updated stylesheet or scope your own mode styles to each root; broad selectors such as `.tabs-allowed .accordion-trigger` also match controls in a nested accordion.
 
-By default, the script looks for all elements with the class `js-tabs` and turns them into an accordion tabs component automatically.
-
 ### Manual initialization
 
-For manual initialization, **omit `js-tabs` from the root** so it is not initialized twice. Keep the other hook classes:
+For manual initialization, **omit `js-tabs` from the root** so it is not initialized twice. Keep the other hook classes. If you use a `<script>` element, load it without `async` and before your own code, so that `AccordionTabs` is available:
 
 ```javascript
 const tabs = document.getElementById('myTabs');
@@ -149,7 +155,11 @@ For development use Node 22.12+ (Mocha itself also supports 20.19+, but the lock
 
 See [CHANGELOG.md](CHANGELOG.md) for the release history and notes on upgrading to 2.0.
 
-## License 
+## Security
+
+Found a vulnerability? Please report it privately, as described in the [security policy](SECURITY.md).
+
+## License
 
 Code released under [the MIT license](LICENSE).
 
@@ -158,6 +168,7 @@ Code released under [the MIT license](LICENSE).
 Matthias Ott   
 <mail@matthiasott.com>  
 <https://matthiasott.com>  
-<https://twitter.com/m_ott>
+<https://mastodon.social/@matthiasott>  
+<https://bsky.app/profile/matthiasott.com>
 
-Copyright (c) 2017–2020 [Matthias Ott](https://matthiasott.com)
+Copyright (c) 2017–2026 [Matthias Ott](https://matthiasott.com)
